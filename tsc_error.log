@@ -1,0 +1,12 @@
+src/controllers/interview.controller.ts(3,21): error TS2307: Cannot find module 'natural' or its corresponding type declarations.
+src/controllers/interview.controller.ts(4,30): error TS2307: Cannot find module 'string-similarity' or its corresponding type declarations.
+src/controllers/interview.controller.ts(16,26): error TS2339: Property 'file' does not exist on type 'Request<ParamsDictionary, any, any, ParsedQs, Record<string, any>>'.
+src/controllers/interview.controller.ts(49,33): error TS7006: Parameter 'token' implicitly has an 'any' type.
+src/index.ts(10,35): error TS2307: Cannot find module '@apollo/server/express4' or its corresponding type declarations.
+src/routes/interview.routes.ts(2,20): error TS2307: Cannot find module 'multer' or its corresponding type declarations.
+src/routes/interview.routes.ts(14,19): error TS7006: Parameter 'req' implicitly has an 'any' type.
+src/routes/interview.routes.ts(14,24): error TS7006: Parameter 'file' implicitly has an 'any' type.
+src/routes/interview.routes.ts(14,30): error TS7006: Parameter 'cb' implicitly has an 'any' type.
+src/routes/interview.routes.ts(17,16): error TS7006: Parameter 'req' implicitly has an 'any' type.
+src/routes/interview.routes.ts(17,21): error TS7006: Parameter 'file' implicitly has an 'any' type.
+src/routes/interview.routes.ts(17,27): error TS7006: Parameter 'cb' implicitly has an 'any' type.

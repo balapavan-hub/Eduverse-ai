@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # Next.js Frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend # Fallback to local dev if no dockerfile
+    image: eduverse/frontend:latest
+    container_name: eduverse-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:5000/api
+      - NEXT_PUBLIC_GRAPHQL_URL=http://localhost:5000/graphql
+    depends_on:
+      - backend
+
+  # Node.js + Python Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: eduverse/backend:latest
+    container_name: eduverse-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - MONGODB_URI=mongodb://mongo:27017/eduverse
+      - ELASTICSEARCH_URL=http://elasticsearch:9200
+    depends_on:
+      - mongo
+      - elasticsearch
+
+  # MongoDB Database
+  mongo:
+    image: mongo:latest
+    container_name: eduverse-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  # ElasticSearch (For Global Search)
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.10.2
+    container_name: eduverse-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+
+volumes:
+  mongo_data:
+  es_data:

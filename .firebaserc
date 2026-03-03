@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "eduverse-ai-97d25"
+  },
+  "targets": {
+    "eduverse-ai-97d25": {
+      "hosting": {
+        "default": [
+          "eduverse-ai-97d25"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

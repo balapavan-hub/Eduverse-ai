@@ -1,0 +1,33 @@
+{
+  "..\\node_modules\\@react-three\\drei\\core\\VideoTexture.js -> hls.js": {
+    "id": null,
+    "files": []
+  },
+  "..\\node_modules\\@react-three\\drei\\web\\FaceLandmarker.js -> @mediapipe/tasks-vision": {
+    "id": null,
+    "files": []
+  },
+  "app\\(dashboard)\\dashboard\\page.tsx -> @/components/3d/CampusHub": {
+    "id": 85097,
+    "files": [
+      "static/chunks/bd904a5c-454aba648ff2804e.js",
+      "static/chunks/b536a0f1-8e7752ce9d360f8a.js",
+      "static/chunks/0f8af13e.a99341a4898cfc99.js",
+      "static/chunks/9667-9600d6f68b928fcf.js",
+      "static/chunks/5505.be76296912a3bbb4.js",
+      "static/chunks/5097.fea86f6b12c84611.js"
+    ]
+  },
+  "app\\(dashboard)\\dashboard\\page.tsx -> @/components/CinematicScene": {
+    "id": 96989,
+    "files": [
+      "static/chunks/6989.207752bdf57aa1c6.js"
+    ]
+  },
+  "app\\page.tsx -> @/components/CinematicScene": {
+    "id": 96989,
+    "files": [
+      "static/chunks/6989.207752bdf57aa1c6.js"
+    ]
+  }
+}

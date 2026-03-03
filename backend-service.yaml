@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: eduverse-backend-service
+spec:
+  type: ClusterIP
+  selector:
+    app: eduverse-backend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: eduverse-ingress
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m" # allow large video uploads
+spec:
+  tls:
+    - hosts:
+        - api.eduverse.com
+      secretName: eduverse-api-tls
+  rules:
+    - host: api.eduverse.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: eduverse-backend-service
+                port:
+                  number: 80
